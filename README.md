@@ -8,7 +8,7 @@ Data accompanying Jason Semprini’s *Delayed opioid settlement spending and ove
 
 Mortality data originate from CDC/NCHS death certificates accessed through [CDC WONDER](https://wonder.cdc.gov/). The paper describes final mortality data through 2023 and provisional data for 2024. See the [Multiple Cause of Death documentation](https://wonder.cdc.gov/wonder/help/mcd.html) and [Provisional Mortality documentation](https://wonder.cdc.gov/wonder/help/mcd-provisional.html). Provisional values may change in subsequent releases.
 
-The study outcome is **unintentional drug-overdose mortality**, not an opioid-specific mortality measure. Original query exports, exact cause-code selections, extraction dates, and data-preparation code are not included in this repository.
+The study outcome is **unintentional drug-overdose mortality**, not an opioid-specific mortality measure.
 
 ## Variables
 
@@ -31,9 +31,10 @@ All mortality rates, rate confidence limits, and rate standard errors are expres
 
 **Missing values:** Empty cells indicate missing values. Thirteen early state-years have missing `adjustedrate` and associated uncertainty measures but populated `adj_rate` values. The method used to fill these values is not documented in the supplied analysis code. The file also contains death counts below 10, which CDC WONDER ordinarily suppresses; their derivation is not documented here. Treat this as a prepared study dataset rather than an unmodified WONDER export. Remove the trailing empty row when importing.
 
+***Unemployment** The annual state unemployment rates from the [Bureau of Labor Statistics](https://www.bls.gov/web/laus/laumstrk.htm)
 ## Analysis files
 
-`2-analysis-final.do` uses Stata 18 and merges mortality data with `long-ue.dta` by `year state`. The latter supplies annual state unemployment rates from the [Bureau of Labor Statistics](https://www.bls.gov/web/laus/laumstrk.htm), renamed from `rate` to `ue` in the code.
+`2-analysis-final.do` uses Stata 18., renamed from `rate` to `ue` in the code.
 
 The analysis excludes DC, Louisiana, and Mississippi, retaining 48 states. Iowa is the treated state beginning in 2022. Data begin in 1999 to support lagged variables; the paper’s analysis period is 2000–2024. Update local file paths before running; external commands include `reghdfe`, `did_imputation`, and `sdid`.
 
